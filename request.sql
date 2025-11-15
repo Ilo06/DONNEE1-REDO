@@ -34,3 +34,17 @@ FROM Leave
 WHERE start_date <= CURRENT_DATE
 AND end_date >= CURRENT_DATE;
 
+-- Afficher l'id, le nom, le prénom de tous les employés + le nom de leur équipe qui sont
+-- en congé aujourd'hui. Pour rappel, la end_date est incluse dans le congé, l'employé ne
+-- revient que le lendemain.
+
+SELECT 
+    id,
+    first_name,
+    last_name,
+    Team.name
+FROM Employee 
+JOIN Leave ON Employee.id = Leave.employee_id
+LEFT JOIN Team ON Employee.team_id = Team.id
+WHERE start_date <= CURRENT_DATE
+AND end_date >= CURRENT_DATE;
