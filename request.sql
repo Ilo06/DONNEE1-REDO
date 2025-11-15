@@ -19,3 +19,12 @@ SELECT
 FROM Leave
 JOIN Employee ON Leave.employee_id = Employee.id
 LEFT JOIN Team ON Employee.team_id = Team.id;
+
+-- Affichez par le nombre d'employes par contract_type, vous devez afficher le type de
+-- contrat, et le nombre d'employés associés.
+
+SELECT contract_type, COUNT(*) AS total_employee
+FROM Employee
+GROUP BY contract_type
+
+
