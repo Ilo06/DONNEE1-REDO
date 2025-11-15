@@ -6,3 +6,16 @@ SELECT id, first_name, last_name from Employee where Employee.team_id IS NULL;
 SELECT Employee.id, Employee.first_name, Employee.last_name 
 FROM Employee LEFT JOIN Leave ON Employee.id = Leave.employee_id
 WHERE Leave.id IS NULL ;
+
+-- Afficher les congés de tel sorte qu'on voie l'id du congé, le début du congé, la fin du
+-- congé, le nom & prénom de l'employé qui prend congé et le nom de son équipe.
+SELECT 
+    Leave.id,
+    Leave.start_date,
+    Leave.end_date,
+    Employee.first_name,
+    Employee.last_name,
+    Team.name,
+FROM Leave
+JOIN Employee ON Leave.employee_id = Employee.id
+LEFT JOIN Team ON Employee.team_id = Team.id;
