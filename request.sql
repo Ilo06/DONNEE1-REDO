@@ -29,7 +29,7 @@ GROUP BY contract_type
 
 -- Afficher le nombre d'employes en conge aujourd'hui. La periode de congé s'étend de
 -- start_date inclus jusqu'à end_date inclus.
-SELECT COUNT(*) AS Employee_on_leave
+SELECT COUNT(DISTINCT Employee.id) AS Employee_on_leave
 FROM Leave
 WHERE start_date <= CURRENT_DATE
 AND end_date >= CURRENT_DATE;
